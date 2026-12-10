@@ -28,7 +28,7 @@ vim.opt.linebreak = true
 vim.opt.signcolumn = "yes:1"
 vim.api.nvim_create_autocmd("TextYankPost", {
 	callback = function()
-		vim.highlight.on_yank({ timeout = 300 }) -- highlight for 200ms
+		vim.hl.hl_op({ timeout = 300 }) -- highlight for 300ms
 	end,
 })
 vim.keymap.set("n", "<C-d>", "<C-d>zz", { noremap = true })
@@ -59,3 +59,4 @@ vim.keymap.set("v", "<S-k>", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 
 vim.keymap.set("v", "<", "<gv", { desc = "Indent left and reselect" })
 vim.keymap.set("v", ">", ">gv", { desc = "Indent right and reselect" })
+vim.keymap.set({ "n", "v" }, "gl", "<C-]>", { noremap = true })
