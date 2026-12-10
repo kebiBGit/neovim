@@ -21,6 +21,7 @@ require("mason-tool-installer").setup({
 		"ts_ls",
 		"eslint",
 		"pylsp",
+		"tailwindcss",
 		-- "ruff",
 		"clangd",
 		"bashls",
@@ -44,7 +45,10 @@ vim.lsp.config("lua_ls", {
 				},
 			},
 			workspace = {
-				library = vim.api.nvim_get_runtime_file("", true),
+				library = {
+					vim.env.VIMRUNTIME,
+				},
+				-- library = vim.api.nvim_get_runtime_file("", true),
 			},
 			telemetry = {
 				enable = false,
@@ -108,6 +112,16 @@ require("blink.cmp").setup({
 		["<C-k>"] = false,
 		["<C-s>"] = { "show_signature", "hide_signature", "fallback" },
 	},
+	sources = {
+		default = { "lsp", "path", "snippets", "buffer" },
+	},
+	fuzzy = { implementation = "prefer_rust_with_warning" },
+	appearance = {
+		nerd_font_variant = "mono",
+	},
+	snippets = {
+		preset = "luasnip",
+	},
 })
 
 vim.keymap.set("n", "K", function()
@@ -129,15 +143,3 @@ vim.lsp.enable({
 	"clangd",
 	"bashls",
 })
-
--- vim.keymap.set("n", "<leader>fa", function()
--- 	vim.lsp.buf.format({ async = true })
--- end, { desc = "Format" })
-
--- "gri" is mapped to |vim.lsp.buf.implementation()|
--- "grn" is mapped to |vim.lsp.buf.rename()|
--- "grr" is mapped to |vim.lsp.buf.references()|
--- "grt" is mapped to |vim.lsp.buf.type_definition()|
--- "grx" is mapped to |vim.lsp.codelens.run()|
--- "gO" is mapped to |vim.lsp.buf.document_symbol()|
--- CTRL-S (Insert mode) is mapped to |vim.lsp.buf.signature_help()|
