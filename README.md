@@ -19,3 +19,7 @@ git clone https://github.com/kebiBGit/neovim.git ~/.config/nvim
 sudo pacman -Syu --needed tree-sitter-cli gcc unzip  # for arch(-based)
 
 ```
+```bash
+# then switch to the 0.12 branch
+git checkout 0.12
+```
